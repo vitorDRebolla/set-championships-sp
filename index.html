@@ -78,11 +78,36 @@ a.bt.go{background:var(--luz);border-color:var(--luz);color:var(--tinta)}
 a.bt.go:hover{background:#ffe07a;border-color:#ffe07a}a.bt:not(.go):hover{border-color:currentColor}
 .ing.alvo{outline:4px solid var(--texto);outline-offset:2px}
 :is(a,button):focus-visible{outline:3px solid var(--texto);outline-offset:3px}
+.mes{padding-top:28px}
+.mes h2{margin:0 0 12px;font:850 2.6rem/.9 "Big Shoulders",Impact,sans-serif}
+.mes h2::first-letter{text-transform:uppercase}
+.semana,.dias{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.semana span{text-align:center;font-size:.9rem;color:var(--suave);padding-bottom:6px}
+.cel{min-height:62px;border-radius:6px;padding:6px 4px;text-align:center;font:600 1.35rem/1.1 "Big Shoulders",Impact,sans-serif;color:var(--suave);border:0;background:none}
+.cel.hoje{box-shadow:inset 0 0 0 2px var(--suave)}
+button.cel{background:var(--papel);color:var(--texto);font-weight:800;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px}
+button.cel:hover{box-shadow:inset 0 0 0 2px var(--texto)}
+button.cel[aria-pressed=true]{background:var(--texto);color:var(--chao)}
+.marcas{display:flex;flex-wrap:wrap;justify-content:center;gap:3px;max-width:42px}
+.marcas i,.guia i{width:9px;height:9px;background:var(--luz);box-shadow:0 0 0 1px var(--tinta)}
+.marcas i.n,.guia i.n{background:none;box-shadow:inset 0 0 0 1.5px currentColor}
+.nomes{display:none}
+.guia{display:flex;flex-wrap:wrap;gap:4px 20px;margin:14px 0 0;color:var(--suave);font-size:.95rem}
+.guia span{display:inline-flex;align-items:center;gap:8px}
 .vazio{padding:40px 0;font-size:1.125rem}
 footer{color:var(--suave);font-size:.95rem;padding-block:48px 56px}footer p{margin:0 0 6px;max-width:65ch}
 
-@media(max-width:759px){.topo .largura{padding-top:24px;gap:16px}.sub{margin-top:12px}.barra{padding-top:20px;gap:8px 24px}.dia{padding-top:24px}}
+@media(max-width:400px){.filtros button{padding:0 11px;font-size:.95rem}}
+@media(max-width:759px){.filtros{width:100%}.filtros button{flex:1 1 auto;padding-inline:8px}.topo .largura{padding-top:24px;gap:16px}.sub{margin-top:12px}.barra{padding-top:20px;gap:8px 24px}.dia{padding-top:24px}}
 @media(min-width:760px){
+ .semana,.dias{gap:8px}.semana span{text-align:left;padding-left:10px}
+ .cel{min-height:112px;padding:10px;text-align:left;font-size:1.6rem}
+ button.cel{align-items:stretch}
+ .marcas{display:none}
+ .nomes{display:grid;gap:4px;font:600 .9rem/1.25 Familjen,sans-serif}
+ .nomes>span{display:grid;grid-template-columns:9px 1fr;gap:7px;overflow-wrap:anywhere}
+ .nomes i{width:9px;height:9px;margin-top:.3em;background:var(--luz);box-shadow:0 0 0 1px var(--tinta)}
+ .nomes i.n{background:none;box-shadow:inset 0 0 0 1.5px currentColor}
  .topo .largura{grid-template-columns:max-content minmax(0,1fr);gap:40px;padding-top:56px}
  h1{font-size:clamp(4rem,7.4vw,5.4rem)}
  .topo .txt{padding-bottom:48px}
@@ -108,9 +133,10 @@ footer{color:var(--suave);font-size:.95rem;padding-block:48px 56px}footer p{marg
 <div class="chao" id="legenda" hidden><p class="largura"></p></div>
 <main class="largura">
  <div class="barra">
-  <div class="filtros" role="group" aria-label="Filtrar torneios">
+  <div class="filtros" role="group" aria-label="Ver torneios">
    <button type="button" data-f="venda" aria-pressed="true">Com ingresso</button>
    <button type="button" data-f="todos" aria-pressed="false">Todos</button>
+   <button type="button" data-f="cal" aria-pressed="false">Calendário</button>
   </div>
   <p id="atual" role="status">Carregando…</p>
  </div>
@@ -166,12 +192,12 @@ function cidade(){
       if(on)r.style.setProperty('--n',n-q);a.append(r);
     }
     const tx=sv('text',{x:x+w/2,y:max-7});tx.textContent=f(d,{day:'2-digit',month:'2-digit'});a.append(tx);
-    a.addEventListener('click',ev=>{ev.preventDefault();const o=document.getElementById(chave(e));if(!o)return;
+    a.addEventListener('click',ev=>{ev.preventDefault();if(filtro==='cal')escolheDia(dia(d));const o=document.getElementById(chave(e));if(!o)return;
       o.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'center'});
       document.querySelectorAll('.alvo').forEach(z=>z.classList.remove('alvo'));o.classList.add('alvo');o.querySelector('a').focus({preventScroll:true});setTimeout(()=>o.classList.remove('alvo'),2200)});
     s.append(a);x+=w+5;
   }
-  C.style.setProperty('--min',Math.round(tot*.95)>340?Math.round(tot*.9)+'px':'0');C.append(s);
+  C.style.setProperty('--min',evs.length>9?Math.round(tot*.9)+'px':'0');C.append(s);
   const L=$('#legenda p');L.replaceChildren();
   const item=(c,t)=>{const z=el('span');z.append(el('i',c),t);L.append(z)};
   item('','Janela acesa: ingresso que resta');
@@ -180,8 +206,12 @@ function cidade(){
 
 function lista(){
   const L=$('#lista');L.replaceChildren();
+  if(filtro==='cal')return calendario(L);
   const evs=futuros().filter(e=>filtro==='todos'||aVenda(e));
   if(!evs.length){L.append(el('p','vazio',filtro==='venda'&&futuros().length?'Nenhum torneio com ingresso à venda agora. Veja as datas marcadas em Todos.':'Não há torneios marcados no momento.'));return}
+  secoes(L,evs);
+}
+function secoes(L,evs){
   let d0,ul;
   for(const e of evs){
     const d=new Date(e.inicio);
@@ -203,7 +233,42 @@ function lista(){
     li.append(c,p);ul.append(li);
   }
 }
-document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{filtro=b.dataset.f;document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));if(dados)lista()});
+/* mês em grade: todos os torneios, com ou sem ingresso; tocar no dia abre os sets dele */
+let diaSel;
+function calendario(L){
+  const evs=futuros();
+  if(!evs.length){L.append(el('p','vazio','Não há torneios marcados no momento.'));return}
+  const por={};for(const e of evs)(por[dia(new Date(e.inicio))]??=[]).push(e);
+  if(!por[diaSel])diaSel=Object.keys(por)[0];
+  const hoje=dia(new Date()),painel=el('div');painel.setAttribute('aria-live','polite');
+  for(const ym of [...new Set(Object.keys(por).map(k=>k.slice(0,7)))]){
+    const[a,m]=ym.split('-').map(Number),s=el('section','mes'),n=new Date(Date.UTC(a,m,0)).getUTCDate(),ini=new Date(Date.UTC(a,m-1,1)).getUTCDay();
+    s.append(el('h2','',new Intl.DateTimeFormat('pt-BR',{timeZone:'UTC',month:'long',year:'numeric'}).format(new Date(Date.UTC(a,m-1,1)))));
+    const w=el('div','semana');w.setAttribute('aria-hidden','true');for(const x of['dom','seg','ter','qua','qui','sex','sáb'])w.append(el('span','',x));
+    const g=el('div','dias');
+    for(let i=1;i<=n;i++){
+      const k=ym+'-'+String(i).padStart(2,'0'),t=por[k],c=el(t?'button':'div','cel'+(k===hoje?' hoje':''),i);
+      if(i===1)c.style.gridColumnStart=ini+1;
+      if(t){
+        c.type='button';c.dataset.dia=k;c.setAttribute('aria-pressed',k===diaSel);
+        c.setAttribute('aria-label',`${f(new Date(t[0].inicio),{weekday:'long',day:'numeric',month:'long'})}: ${t.map(e=>e.loja+(aVenda(e)?', com ingresso':'')).join('; ')}`);
+        const q=el('span','marcas'),z=el('span','nomes');
+        for(const e of t){const j=aVenda(e)?'':'n';q.append(el('i',j));const y=el('span');y.append(el('i',j),el('span','',e.loja));z.append(y)}
+        c.append(q,z);
+        c.onclick=()=>{escolheDia(k);painel.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'nearest'})};
+      }
+      g.append(c);
+    }
+    s.append(w,g);L.append(s);
+  }
+  const gu=el('p','guia');for(const[j,t]of[['','Com ingresso à venda'],['n','Sem ingresso online']]){const y=el('span');y.append(el('i',j),t);gu.append(y)}
+  L.append(gu,painel);
+  escolheDia=k=>{diaSel=k;L.querySelectorAll('[data-dia]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.dia===k));painel.replaceChildren();secoes(painel,por[k])};
+  escolheDia(diaSel);
+}
+let escolheDia=()=>{};
+if(location.hash==='#calendario'){filtro='cal';document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.f==='cal'))}
+document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{filtro=b.dataset.f;document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));history.replaceState(null,'',filtro==='cal'?'#calendario':location.pathname+location.search);if(dados)lista()});
 fetch('eventos.json?t='+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{dados=j;
   const n=futuros();document.querySelector('[data-f=venda]').textContent=`Com ingresso (${n.filter(aVenda).length})`;document.querySelector('[data-f=todos]').textContent=`Todos (${n.length})`;
   $('#atual').textContent='Atualizado em '+f(new Date(j.atualizado_em),{day:'2-digit',month:'2-digit'})+' às '+f(new Date(j.atualizado_em),{hour:'2-digit',minute:'2-digit'});cidade();lista()})
