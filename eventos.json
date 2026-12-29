@@ -25,7 +25,7 @@
    "vagas": 40,
    "status": "venda",
    "restam": 12,
-   "ingresso": "https://www.epicone.com.br/?view=ecom/itens&cat=74649",
+   "ingresso": "https://www.epicone.com.br/?view=ecom/item&refid=H0q-OZdRTiT9iJHaDymoqs0q",
    "evento": "https://tcg.ravensburgerplay.com/events/1277980",
    "visto_em": "2026-12-29T19:30:00-03:00"
   },
@@ -193,7 +193,7 @@
    "vagas": 32,
    "status": "venda",
    "restam": 10,
-   "ingresso": "https://www.banzaicards.com.br/?view=ecom/itens&cat=115796",
+   "ingresso": "https://www.banzaicards.com.br/?view=ecom/item&refid=zg32P_R_l0l2DmveNPWQ31rp",
    "evento": "https://tcg.ravensburgerplay.com/events/1237532",
    "visto_em": "2026-12-29T19:30:00-03:00"
   },
@@ -207,7 +207,7 @@
    "vagas": 40,
    "status": "venda",
    "restam": 34,
-   "ingresso": "https://www.polarjogos.com.br/?view=ecom/itens&cat=102522&ing=1",
+   "ingresso": "https://www.polarjogos.com.br/?view=ecom/item&refid=vMAbaTF7vlRkz7aWgZ-SRQmE",
    "evento": "https://tcg.ravensburgerplay.com/events/1270267",
    "visto_em": "2026-12-29T19:30:00-03:00"
   },
@@ -235,7 +235,7 @@
    "vagas": 30,
    "status": "venda",
    "restam": 30,
-   "ingresso": "https://www.dungeonsedices.com.br/?view=ecom/itens&cat=196809&ing=1",
+   "ingresso": "https://www.dungeonsedices.com.br/?view=ecom/item&refid=l3a5_k1j1-9SK5xJr_BXSQrE",
    "evento": "https://tcg.ravensburgerplay.com/events/1266139",
    "visto_em": "2026-12-29T19:30:00-03:00"
   },

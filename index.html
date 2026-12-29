@@ -4,91 +4,210 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Set Championships de Hyperia City na Grande SP</title>
-<meta name="description" content="Datas, vagas e links de ingresso dos Set Championships de Lorcana na Grande São Paulo. Atualizado toda noite.">
+<meta name="description" content="Datas, ingressos e links dos Set Championships de Lorcana na Grande São Paulo.">
 <meta property="og:title" content="Set Championships de Hyperia City na Grande SP">
-<meta property="og:description" content="Datas, vagas e links de ingresso. Atualizado toda noite.">
+<meta property="og:description" content="Datas, ingressos que restam e link direto para comprar.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://vitordrebolla.github.io/set-championships-sp/">
+<meta property="og:image" content="https://vitordrebolla.github.io/set-championships-sp/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1f4fd6">
+<link rel="icon" href="favicon.svg">
+<link rel="preload" href="fontes/big-shoulders.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-:root{color-scheme:light dark;--bg:#f3f5f7;--card:#fff;--ink:#14202b;--mut:#566574;--line:#d5dce3;--go:#0b6b57;--goink:#fff;--warn:#9a4a00;--off:#a3243b}
-@media(prefers-color-scheme:dark){:root{--bg:#0f161d;--card:#18222c;--ink:#eaf0f5;--mut:#9fb0bf;--line:#2b3947;--go:#58cdb0;--goink:#06231c;--warn:#f2b06a;--off:#ff8fa3}}
+@font-face{font-family:"Big Shoulders";src:url(fontes/big-shoulders.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Familjen";src:url(fontes/familjen.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{color-scheme:light dark;
+ --ceu:#1f4fd6;--predio:#0b1846;--luz:#ffd447;--tinta:#0b1846;
+ --chao:#e6eefb;--papel:#fff;--texto:#0b1846;--suave:#4a5a86;--picote:#b9c8e8;--alerta:#c0271b}
+@media(prefers-color-scheme:dark){:root{--ceu:#1a41b4;--chao:#070f2e;--papel:#13214f;--texto:#eef3ff;--suave:#a9b8e2;--picote:#3b4d8c;--alerta:#ff9d8f}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-main,header,footer{max-width:760px;margin:0 auto;padding:0 16px}
-header{padding-top:32px}
-h1{font-size:clamp(1.6rem,6vw,2.3rem);line-height:1.15;letter-spacing:-.02em;margin:0 0 8px;text-wrap:balance}
-p{margin:0 0 12px}.mut{color:var(--mut)}
-.filtros{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
-.filtros button{font:inherit;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
-.filtros button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-h2{font-size:1.1rem;margin:28px 0 8px}
-ul{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--line);border-radius:12px}
-li{display:grid;grid-template-columns:3.6rem 1fr auto;gap:4px 12px;align-items:center;padding:14px 16px}
-li+li{border-top:1px solid var(--line)}
-.hora{font-weight:650;font-variant-numeric:tabular-nums}
-.loja{font-weight:650}.det{font-size:.92rem;color:var(--mut)}
-.st{font-size:.92rem;font-weight:600}.ok{color:var(--go)}.pouco{color:var(--warn)}.fim{color:var(--off)}
-a.bt{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:8px;text-decoration:none;font-weight:600;border:1px solid var(--line);color:var(--ink)}
-a.bt.go{background:var(--go);color:var(--goink);border-color:var(--go)}
-a:focus-visible,button:focus-visible{outline:3px solid var(--go);outline-offset:2px}
-footer{padding-top:28px;padding-bottom:48px;font-size:.9rem;color:var(--mut)}
-@media(max-width:520px){li{grid-template-columns:3.4rem 1fr}a.bt{grid-column:2;justify-self:start;margin-top:6px}}
+body{margin:0;background:var(--chao);color:var(--texto);font:400 1rem/1.45 Familjen,system-ui,sans-serif}
+.largura{max-width:1040px;margin:0 auto;padding-inline:20px}
+h1,.dia b,.hora,.preco,.loja{font-family:"Big Shoulders",Impact,sans-serif}
+
+.topo{background:var(--ceu);color:#fff;overflow:hidden}
+.topo .largura{padding-top:36px;display:grid;gap:28px}
+h1{font-size:clamp(2.6rem,15.2vw,5.6rem);line-height:.86;font-weight:850;letter-spacing:-.01em;margin:0}
+h1 span{display:block}
+.sub{font-size:1.125rem;line-height:1.4;margin:16px 0 0;max-width:34ch}
+.cidade{margin-inline:-8px;overflow-x:auto;overflow-y:hidden;align-self:end;line-height:0}
+.cidade svg{display:block;width:100%;height:auto;min-width:var(--min,0)}
+.predio{cursor:pointer}
+.predio .corpo{fill:var(--predio)}
+.predio:hover .corpo{fill:#142a75}
+.predio:focus{outline:none}
+.predio:focus-visible .corpo{stroke:#fff;stroke-width:2}
+.predio text{font:700 11px Familjen,sans-serif;fill:#fff;text-anchor:middle}
+.j{fill:#22356f}.j.a{fill:var(--luz)}.j.q{fill:none;stroke:var(--luz);stroke-width:1}
+@media(prefers-reduced-motion:no-preference){.j.a{animation:acende .25s both;animation-delay:calc(var(--n)*14ms + 200ms)}@keyframes acende{from{fill:#22356f}}}
+.chao{background:var(--predio);color:#fff}
+.chao p{margin-block:0;padding-block:12px;font-size:.95rem;display:flex;flex-wrap:wrap;gap:4px 20px}
+.chao span{display:inline-flex;align-items:center;gap:8px}
+.chao i{width:9px;height:12px;background:var(--luz);flex:none}.chao i.q{background:none;border:1.5px solid var(--luz)}
+
+.barra{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding-top:28px}
+.filtros{display:flex;background:var(--papel);border-radius:8px;padding:4px}
+.filtros button{font:600 1rem Familjen,sans-serif;min-height:44px;padding:0 16px;border:0;border-radius:5px;background:none;color:var(--texto);cursor:pointer}
+.filtros button[aria-pressed=true]{background:var(--texto);color:var(--chao)}
+#atual{margin:0;color:var(--suave);font-size:.95rem}
+
+.dia{display:grid;gap:12px;padding-top:36px}
+.dia h2{margin:0;display:flex;align-items:center;gap:12px;font:600 1.05rem/1.2 Familjen,sans-serif}
+.dia h2 b{font-size:3.6rem;line-height:.8;font-weight:850}
+.dia h2 span span{display:block}
+.dia ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+
+/* ingresso: corpo + canhoto, separados pelo picote */
+.ing{display:grid;grid-template-columns:1fr;background:var(--papel);border-radius:6px;scroll-margin:24px}
+.corpo-ing{display:grid;grid-template-columns:auto 1fr;gap:2px 16px;padding:18px 20px 16px;align-items:start}
+.hora{font-size:1.75rem;line-height:1.1;font-weight:700;font-variant-numeric:tabular-nums;min-width:3.3rem}
+.hora.sem{font:600 1rem/1.9 Familjen,sans-serif}
+.loja{font-size:1.75rem;line-height:1.1;font-weight:800;margin:0;overflow-wrap:anywhere}
+.local{margin:2px 0 0;color:var(--suave)}
+.resta{margin:8px 0 0;font-weight:600}.resta.pouco{color:var(--alerta)}
+.canhoto{position:relative;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 20px;border-top:2px dashed var(--picote)}
+.canhoto::before,.canhoto::after{content:"";position:absolute;width:18px;height:18px;border-radius:50%;background:var(--chao);top:-10px}
+.canhoto::before{left:-9px}.canhoto::after{right:-9px}
+.preco{font-size:1.75rem;line-height:1;font-weight:700;white-space:nowrap}
+.preco.sem{font:400 .95rem/1.3 Familjen,sans-serif;color:var(--suave);white-space:normal}
+a.bt{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border-radius:6px;font-weight:700;text-decoration:none;white-space:nowrap;color:var(--texto);border:2px solid var(--suave)}
+a.bt.go{background:var(--luz);border-color:var(--luz);color:var(--tinta)}
+a.bt.go:hover{background:#ffe07a;border-color:#ffe07a}a.bt:not(.go):hover{border-color:currentColor}
+.ing.alvo{outline:4px solid var(--texto);outline-offset:2px}
+:is(a,button):focus-visible{outline:3px solid var(--texto);outline-offset:3px}
+.vazio{padding:40px 0;font-size:1.125rem}
+footer{color:var(--suave);font-size:.95rem;padding-block:48px 56px}footer p{margin:0 0 6px;max-width:65ch}
+
+@media(max-width:759px){.topo .largura{padding-top:24px;gap:16px}.sub{margin-top:12px}.barra{padding-top:20px;gap:8px 24px}.dia{padding-top:24px}}
+@media(min-width:760px){
+ .topo .largura{grid-template-columns:max-content minmax(0,1fr);gap:40px;padding-top:56px}
+ h1{font-size:clamp(4rem,7.4vw,5.4rem)}
+ .topo .txt{padding-bottom:48px}
+ .dia{grid-template-columns:150px 1fr;gap:24px;padding-top:40px}
+ .dia h2{align-items:start;align-self:start;padding-top:14px}
+ .ing{grid-template-columns:1fr 330px}
+ .corpo-ing{padding:20px 24px}
+ .canhoto{border-top:0;border-left:2px dashed var(--picote);padding:16px 24px}
+ .canhoto::before{left:-10px;top:-9px}.canhoto::after{left:-10px;right:auto;top:auto;bottom:-9px}
+}
 </style>
 </head>
 <body>
-<header>
-<h1>Set Championships de Hyperia City na Grande SP</h1>
-<p class="mut" id="atual">Carregando…</p>
-<div class="filtros" role="group" aria-label="Filtrar eventos">
-<button type="button" data-f="todos" aria-pressed="true">Todos</button>
-<button type="button" data-f="venda" aria-pressed="false">Com ingresso à venda</button>
-</div>
+<header class="topo">
+ <div class="largura">
+  <div class="txt">
+   <h1><span>Set</span><span>Championships</span></h1>
+   <p class="sub">Torneios de Hyperia City na Grande São Paulo, com link direto para o ingresso.</p>
+  </div>
+  <div class="cidade" id="cidade"></div>
+ </div>
 </header>
-<main id="lista" aria-live="polite"></main>
-<footer>
-<p>Os ingressos restantes são os que apareciam no site de cada loja na última checagem. Confirme com a loja antes de ir.</p>
-<p>Página feita por jogadores, sem vínculo com as lojas, a Ravensburger ou a Disney.</p>
+<div class="chao" id="legenda" hidden><p class="largura"></p></div>
+<main class="largura">
+ <div class="barra">
+  <div class="filtros" role="group" aria-label="Filtrar torneios">
+   <button type="button" data-f="venda" aria-pressed="true">Com ingresso</button>
+   <button type="button" data-f="todos" aria-pressed="false">Todos</button>
+  </div>
+  <p id="atual" role="status">Carregando…</p>
+ </div>
+ <div id="lista"></div>
+</main>
+<footer class="largura">
+ <p>O número de ingressos é o que aparecia no site de cada loja na última checagem.</p>
+ <p>Página feita por jogadores, sem vínculo com as lojas, a Ravensburger ou a Disney.</p>
 </footer>
 <script>
 const TZ='America/Sao_Paulo';
 const f=(d,o)=>new Intl.DateTimeFormat('pt-BR',{timeZone:TZ,...o}).format(d);
 const dia=d=>new Intl.DateTimeFormat('en-CA',{timeZone:TZ}).format(d);
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
-const link=u=>typeof u==='string'&&u.startsWith('https://')?u:null;
-let dados,filtro='todos';
-function situacao(e){
-  if(e.status==='esgotado')return['Esgotado','fim'];
-  if(e.status!=='venda')return['Ingresso ainda não está à venda online','det'];
-  if(e.restam==null)return['À venda','ok'];
-  if(e.restam===0)return['Esgotado','fim'];
-  return[(e.restam===1?'Resta 1 ingresso':'Restam '+e.restam+' ingressos')+(e.vagas?' de '+e.vagas:''),e.restam<=12?'pouco':'ok'];
+const sv=(t,a)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',t);for(const k in a)e.setAttribute(k,a[k]);return e};
+const https=u=>typeof u==='string'&&u.startsWith('https://')?u:null;
+const $=s=>document.querySelector(s);
+let dados,filtro='venda';
+const aVenda=e=>e.status==='venda'&&e.restam!==0&&!!https(e.ingresso)&&(e.horario_provisorio||new Date(e.inicio)>new Date());
+const futuros=()=>{const h=dia(new Date());return dados.eventos.filter(e=>dia(new Date(e.inicio))>=h).sort((a,b)=>new Date(a.inicio)-new Date(b.inicio)||a.loja.localeCompare(b.loja))};
+const chave=e=>'t'+dados.eventos.indexOf(e);
+
+function resta(e){
+  if(e.status==='esgotado'||(e.status==='venda'&&e.restam===0))return['Ingressos esgotados',''];
+  if(!aVenda(e))return[e.vagas?e.vagas+' vagas':'',''];
+  if(e.restam==null)return[e.vagas?'À venda, '+e.vagas+' vagas no total':'À venda',''];
+  const n=e.restam===1?'Resta 1 ingresso':'Restam '+e.restam+(e.vagas?' de '+e.vagas:'')+' ingressos';
+  return[n,e.restam<=12?'pouco':''];
 }
-function desenha(){
-  const hoje=dia(new Date()),L=document.getElementById('lista');L.replaceChildren();
-  const evs=dados.eventos.filter(e=>dia(new Date(e.inicio))>=hoje&&(filtro==='todos'||(e.status==='venda'&&e.restam!==0)))
-    .sort((a,b)=>new Date(a.inicio)-new Date(b.inicio)||a.loja.localeCompare(b.loja));
-  if(!evs.length){L.append(el('p','mut','Nenhum evento para mostrar agora.'));return}
+
+/* cada prédio é um torneio; cada janela, uma vaga; acesa = ingresso disponível */
+function cidade(){
+  const evs=futuros().filter(aVenda),C=$('#cidade');C.replaceChildren();$('#legenda').hidden=!evs.length;
+  if(!evs.length)return;
+  const W=6,H=6,GX=3,GY=3,P=7,cols=[4,5,3,4,5,4,3],H0=300;let x=4;
+  const g=evs.map((e,i)=>{const n=Math.min(e.vagas||e.restam||24,120),c=n>60?8:cols[i%7],l=Math.ceil(n/c);return{e,i,n,c,l,w:c*W+(c-1)*GX+2*P,h:l*(H+GY)+P*2+22}});
+  const max=Math.max(...g.map(b=>b.h))+26,tot=g.reduce((s,b)=>s+b.w+5,8);
+  const s=sv('svg',{viewBox:`0 0 ${tot} ${max}`,role:'group','aria-label':'Ingressos que restam em cada torneio'});
+  for(const b of g){
+    const{e,i,n,c,l,w,h}=b,y=max-h,d=new Date(e.inicio),k=e.restam==null;
+    const a=sv('a',{class:'predio',href:'#'+chave(e),'aria-label':`${e.loja}, ${f(d,{day:'2-digit',month:'2-digit'})}. ${resta(e)[0]}`});
+    const t=sv('title',{});t.textContent=e.loja;a.append(t);
+    const m=i%4,topo=m===0?`M${x} ${max}V${y}H${x+w}V${max}Z`
+      :m===1?`M${x} ${max}V${y+8}H${x+7}V${y}H${x+w-7}V${y+8}H${x+w}V${max}Z M${x+w/2-1} ${y}V${y-22}h2V${y}Z`
+      :m===2?`M${x} ${max}V${y+2}L${x+w} ${y-12}V${max}Z`
+      :`M${x} ${max}V${y}Q${x+w/2} ${y-24} ${x+w} ${y}V${max}Z`;
+    a.append(sv('path',{class:'corpo',d:topo}));
+    for(let q=0;q<n;q++){
+      const z=q+(l*c-n),cx=x+P+(z%c)*(W+GX),cy=y+P+4+Math.floor(z/c)*(H+GY); /* fileira incompleta fica no topo */
+      /* acende de baixo para cima */
+      const on=!k&&q>=n-e.restam;
+      const r=sv('rect',{class:'j'+(k?' q':on?' a':''),x:cx+(k?.5:0),y:cy+(k?.5:0),width:W-(k?1:0),height:H-(k?1:0)});
+      if(on)r.style.setProperty('--n',n-q);a.append(r);
+    }
+    const tx=sv('text',{x:x+w/2,y:max-7});tx.textContent=f(d,{day:'2-digit',month:'2-digit'});a.append(tx);
+    a.addEventListener('click',ev=>{ev.preventDefault();const o=document.getElementById(chave(e));if(!o)return;
+      o.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'center'});
+      document.querySelectorAll('.alvo').forEach(z=>z.classList.remove('alvo'));o.classList.add('alvo');o.querySelector('a').focus({preventScroll:true});setTimeout(()=>o.classList.remove('alvo'),2200)});
+    s.append(a);x+=w+5;
+  }
+  C.style.setProperty('--min',Math.round(tot*.95)>340?Math.round(tot*.9)+'px':'0');C.append(s);
+  const L=$('#legenda p');L.replaceChildren();
+  const item=(c,t)=>{const z=el('span');z.append(el('i',c),t);L.append(z)};
+  item('','Janela acesa: ingresso que resta');
+  if(g.some(b=>b.e.restam==null))item('q','Loja não informa quantos restam');
+}
+
+function lista(){
+  const L=$('#lista');L.replaceChildren();
+  const evs=futuros().filter(e=>filtro==='todos'||aVenda(e));
+  if(!evs.length){L.append(el('p','vazio',filtro==='venda'&&futuros().length?'Nenhum torneio com ingresso à venda agora. Veja as datas marcadas em Todos.':'Não há torneios marcados no momento.'));return}
   let d0,ul;
   for(const e of evs){
     const d=new Date(e.inicio);
-    if(dia(d)!==d0){d0=dia(d);const t=f(d,{weekday:'long',day:'numeric',month:'long'});L.append(el('h2','',t[0].toUpperCase()+t.slice(1)));ul=el('ul');L.append(ul)}
-    const li=el('li');
-    li.append(el('span','hora',e.horario_provisorio?'A definir':f(d,{hour:'2-digit',minute:'2-digit'})));
-    const c=el('div');c.append(el('div','loja',e.loja));
-    const det=[e.local];if(e.preco!=null)det.push('R$ '+e.preco);
-    if(e.vagas&&(e.status!=='venda'||e.restam==null))det.push(e.vagas+' vagas');
-    c.append(el('div','det',det.join(' · ')));
-    const[s,k]=situacao(e);c.append(el('div','st '+k,s));
-    if(e.status==='venda'&&e.visto_em&&dia(new Date(e.visto_em))!==dia(new Date(dados.atualizado_em)))c.append(el('div','det','Visto em '+f(new Date(e.visto_em),{day:'2-digit',month:'2-digit'})));
-    li.append(c);
-    const venda=e.status==='venda'&&e.restam!==0&&link(e.ingresso),u=venda||link(e.evento)||link(e.ingresso);
-    if(u){const a=el('a','bt'+(venda?' go':''),venda?'Comprar ingresso':'Ver evento');a.href=u;a.target='_blank';a.rel='noopener';a.setAttribute('aria-label',a.textContent+': '+e.loja);li.append(a)}
-    ul.append(li);
+    if(dia(d)!==d0){d0=dia(d);const s=el('section','dia'),h=el('h2'),t=el('span');
+      h.append(el('b','',f(d,{day:'2-digit'})));const w=f(d,{weekday:'long'});
+      t.append(el('span','',w[0].toUpperCase()+w.slice(1)),el('span','',f(d,{month:'long'})));h.append(' ',t);
+      ul=el('ul');s.append(h,ul);L.append(s)}
+    const li=el('li','ing');li.id=chave(e);
+    const c=el('div','corpo-ing');
+    c.append(e.horario_provisorio?el('span','hora sem','A definir'):el('span','hora',f(d,{hour:'2-digit',minute:'2-digit'})));
+    const m=el('div');m.append(el('h3','loja',e.loja),el('p','local',e.local));
+    const[r,k]=resta(e);if(r)m.append(el('p','resta '+k,r));
+    if(aVenda(e)&&e.visto_em&&dia(new Date(e.visto_em))!==dia(new Date(dados.atualizado_em)))m.append(el('p','local','Visto em '+f(new Date(e.visto_em),{day:'2-digit',month:'2-digit'})));
+    c.append(m);
+    const v=aVenda(e),p=el('div','canhoto');
+    p.append(e.preco!=null?el('span','preco','R$ '+e.preco.toLocaleString('pt-BR')):el('span','preco sem','Preço não informado'));
+    const u=v?https(e.ingresso):https(e.evento)||https(e.ingresso);
+    if(u){const a=el('a','bt'+(v?' go':''),v?'Comprar ingresso':'Ver evento');a.href=u;a.target='_blank';a.rel='noopener';a.setAttribute('aria-label',a.textContent+': '+e.loja);p.append(a)}
+    li.append(c,p);ul.append(li);
   }
 }
-document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{filtro=b.dataset.f;document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));if(dados)desenha()});
+document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{filtro=b.dataset.f;document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));if(dados)lista()});
 fetch('eventos.json?t='+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{dados=j;
-  document.getElementById('atual').textContent='Atualizado em '+f(new Date(j.atualizado_em),{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})+'. A lista é revisada toda noite.';desenha()})
-.catch(()=>{document.getElementById('atual').textContent='Não foi possível carregar a lista. Recarregue a página.'});
+  const n=futuros();document.querySelector('[data-f=venda]').textContent=`Com ingresso (${n.filter(aVenda).length})`;document.querySelector('[data-f=todos]').textContent=`Todos (${n.length})`;
+  $('#atual').textContent='Atualizado em '+f(new Date(j.atualizado_em),{day:'2-digit',month:'2-digit'})+' às '+f(new Date(j.atualizado_em),{hour:'2-digit',minute:'2-digit'});cidade();lista()})
+.catch(()=>{$('#atual').textContent='Não foi possível carregar os torneios. Recarregue a página.'});
 </script>
 </body>
 </html>
