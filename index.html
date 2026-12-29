@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Set Championships de Hyperia City na Grande SP</title>
+<meta name="description" content="Datas, vagas e links de ingresso dos Set Championships de Lorcana na Grande São Paulo. Atualizado toda noite.">
+<meta property="og:title" content="Set Championships de Hyperia City na Grande SP">
+<meta property="og:description" content="Datas, vagas e links de ingresso. Atualizado toda noite.">
+<meta property="og:type" content="website">
+<style>
+:root{color-scheme:light dark;--bg:#f3f5f7;--card:#fff;--ink:#14202b;--mut:#566574;--line:#d5dce3;--go:#0b6b57;--goink:#fff;--warn:#9a4a00;--off:#a3243b}
+@media(prefers-color-scheme:dark){:root{--bg:#0f161d;--card:#18222c;--ink:#eaf0f5;--mut:#9fb0bf;--line:#2b3947;--go:#58cdb0;--goink:#06231c;--warn:#f2b06a;--off:#ff8fa3}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main,header,footer{max-width:760px;margin:0 auto;padding:0 16px}
+header{padding-top:32px}
+h1{font-size:clamp(1.6rem,6vw,2.3rem);line-height:1.15;letter-spacing:-.02em;margin:0 0 8px;text-wrap:balance}
+p{margin:0 0 12px}.mut{color:var(--mut)}
+.filtros{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+.filtros button{font:inherit;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.filtros button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+h2{font-size:1.1rem;margin:28px 0 8px}
+ul{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--line);border-radius:12px}
+li{display:grid;grid-template-columns:3.6rem 1fr auto;gap:4px 12px;align-items:center;padding:14px 16px}
+li+li{border-top:1px solid var(--line)}
+.hora{font-weight:650;font-variant-numeric:tabular-nums}
+.loja{font-weight:650}.det{font-size:.92rem;color:var(--mut)}
+.st{font-size:.92rem;font-weight:600}.ok{color:var(--go)}.pouco{color:var(--warn)}.fim{color:var(--off)}
+a.bt{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:8px;text-decoration:none;font-weight:600;border:1px solid var(--line);color:var(--ink)}
+a.bt.go{background:var(--go);color:var(--goink);border-color:var(--go)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--go);outline-offset:2px}
+footer{padding-top:28px;padding-bottom:48px;font-size:.9rem;color:var(--mut)}
+@media(max-width:520px){li{grid-template-columns:3.4rem 1fr}a.bt{grid-column:2;justify-self:start;margin-top:6px}}
+</style>
+</head>
+<body>
+<header>
+<h1>Set Championships de Hyperia City na Grande SP</h1>
+<p class="mut" id="atual">Carregando…</p>
+<div class="filtros" role="group" aria-label="Filtrar eventos">
+<button type="button" data-f="todos" aria-pressed="true">Todos</button>
+<button type="button" data-f="venda" aria-pressed="false">Com ingresso à venda</button>
+</div>
+</header>
+<main id="lista" aria-live="polite"></main>
+<footer>
+<p>Os ingressos restantes são os que apareciam no site de cada loja na última checagem. Confirme com a loja antes de ir.</p>
+<p>Página feita por jogadores, sem vínculo com as lojas, a Ravensburger ou a Disney.</p>
+</footer>
+<script>
+const TZ='America/Sao_Paulo';
+const f=(d,o)=>new Intl.DateTimeFormat('pt-BR',{timeZone:TZ,...o}).format(d);
+const dia=d=>new Intl.DateTimeFormat('en-CA',{timeZone:TZ}).format(d);
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const link=u=>typeof u==='string'&&u.startsWith('https://')?u:null;
+let dados,filtro='todos';
+function situacao(e){
+  if(e.status==='esgotado')return['Esgotado','fim'];
+  if(e.status!=='venda')return['Ingresso ainda não está à venda online','det'];
+  if(e.restam==null)return['À venda','ok'];
+  if(e.restam===0)return['Esgotado','fim'];
+  return[(e.restam===1?'Resta 1 ingresso':'Restam '+e.restam+' ingressos')+(e.vagas?' de '+e.vagas:''),e.restam<=12?'pouco':'ok'];
+}
+function desenha(){
+  const hoje=dia(new Date()),L=document.getElementById('lista');L.replaceChildren();
+  const evs=dados.eventos.filter(e=>dia(new Date(e.inicio))>=hoje&&(filtro==='todos'||(e.status==='venda'&&e.restam!==0)))
+    .sort((a,b)=>new Date(a.inicio)-new Date(b.inicio)||a.loja.localeCompare(b.loja));
+  if(!evs.length){L.append(el('p','mut','Nenhum evento para mostrar agora.'));return}
+  let d0,ul;
+  for(const e of evs){
+    const d=new Date(e.inicio);
+    if(dia(d)!==d0){d0=dia(d);const t=f(d,{weekday:'long',day:'numeric',month:'long'});L.append(el('h2','',t[0].toUpperCase()+t.slice(1)));ul=el('ul');L.append(ul)}
+    const li=el('li');
+    li.append(el('span','hora',e.horario_provisorio?'A definir':f(d,{hour:'2-digit',minute:'2-digit'})));
+    const c=el('div');c.append(el('div','loja',e.loja));
+    const det=[e.local];if(e.preco!=null)det.push('R$ '+e.preco);
+    if(e.vagas&&(e.status!=='venda'||e.restam==null))det.push(e.vagas+' vagas');
+    c.append(el('div','det',det.join(' · ')));
+    const[s,k]=situacao(e);c.append(el('div','st '+k,s));
+    if(e.status==='venda'&&e.visto_em&&dia(new Date(e.visto_em))!==dia(new Date(dados.atualizado_em)))c.append(el('div','det','Visto em '+f(new Date(e.visto_em),{day:'2-digit',month:'2-digit'})));
+    li.append(c);
+    const venda=e.status==='venda'&&e.restam!==0&&link(e.ingresso),u=venda||link(e.evento)||link(e.ingresso);
+    if(u){const a=el('a','bt'+(venda?' go':''),venda?'Comprar ingresso':'Ver evento');a.href=u;a.target='_blank';a.rel='noopener';a.setAttribute('aria-label',a.textContent+': '+e.loja);li.append(a)}
+    ul.append(li);
+  }
+}
+document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{filtro=b.dataset.f;document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));if(dados)desenha()});
+fetch('eventos.json?t='+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{dados=j;
+  document.getElementById('atual').textContent='Atualizado em '+f(new Date(j.atualizado_em),{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})+'. A lista é revisada toda noite.';desenha()})
+.catch(()=>{document.getElementById('atual').textContent='Não foi possível carregar a lista. Recarregue a página.'});
+</script>
+</body>
+</html>
