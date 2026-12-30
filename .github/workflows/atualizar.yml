@@ -1,0 +1,28 @@
+name: Atualizar eventos
+on:
+  schedule:
+    - cron: '13 23 * * *' # 20h13 em São Paulo
+  workflow_dispatch:
+  push:
+    paths: ['scripts/atualizar.mjs', '.github/workflows/atualizar.yml']
+permissions:
+  contents: write
+  pages: write
+concurrency: atualizar
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: node scripts/atualizar.mjs
+      - name: Publicar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git diff --quiet -- eventos.json && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -qm "Atualiza eventos do Play Hub $(TZ=America/Sao_Paulo date +%F)" -- eventos.json
+          git pull -q --rebase && git push -q
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"

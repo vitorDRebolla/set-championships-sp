@@ -224,7 +224,7 @@ function secoes(L,evs){
     c.append(e.horario_provisorio?el('span','hora sem','A definir'):el('span','hora',f(d,{hour:'2-digit',minute:'2-digit'})));
     const m=el('div');m.append(el('h3','loja',e.loja),el('p','local',e.local));
     const[r,k]=resta(e);if(r)m.append(el('p','resta '+k,r));
-    if(aVenda(e)&&e.visto_em&&dia(new Date(e.visto_em))!==dia(new Date(dados.atualizado_em)))m.append(el('p','local','Visto em '+f(new Date(e.visto_em),{day:'2-digit',month:'2-digit'})));
+    if(aVenda(e)&&e.visto_em&&dia(new Date(e.visto_em))!==dia(new Date(dados.atualizado_em)))m.append(el('p','local','Ingressos conferidos em '+f(new Date(e.visto_em),{day:'2-digit',month:'2-digit'})));
     c.append(m);
     const v=aVenda(e),p=el('div','canhoto');
     p.append(e.preco!=null?el('span','preco','R$ '+e.preco.toLocaleString('pt-BR')):el('span','preco sem','Preço não informado'));
