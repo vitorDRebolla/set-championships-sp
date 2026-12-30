@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-29T19:30:00-03:00",
+ "atualizado_em": "2026-12-29T21:10:41-03:00",
  "eventos": [
   {
    "id": 1207628,
@@ -24,10 +24,10 @@
    "preco": 40,
    "vagas": 40,
    "status": "venda",
-   "restam": 12,
+   "restam": 11,
    "ingresso": "https://www.epicone.com.br/?view=ecom/item&refid=H0q-OZdRTiT9iJHaDymoqs0q",
    "evento": "https://tcg.ravensburgerplay.com/events/1277980",
-   "visto_em": "2026-12-29T19:30:00-03:00"
+   "visto_em": "2026-12-29T21:10:41-03:00"
   },
   {
    "id": 1303118,
@@ -83,7 +83,7 @@
    "restam": 20,
    "ingresso": "https://www.bandeiracards.com.br/?view=ecom/item&refid=BhiHl0l89GZ5qs1Oee7sS6ry",
    "evento": "https://tcg.ravensburgerplay.com/events/1313938",
-   "visto_em": "2026-12-29T19:30:00-03:00"
+   "visto_em": "2026-12-29T21:10:41-03:00"
   },
   {
    "id": 1317702,
@@ -108,10 +108,10 @@
    "preco": 40,
    "vagas": 40,
    "status": "venda",
-   "restam": 36,
+   "restam": 33,
    "ingresso": "https://www.xplace.com.br/?view=ecom/item&refid=7V3C3lcsVd5QT7urZKio8Mum",
    "evento": "https://tcg.ravensburgerplay.com/events/1345843",
-   "visto_em": "2026-12-29T19:30:00-03:00"
+   "visto_em": "2026-12-29T21:10:41-03:00"
   },
   {
    "id": 1277941,
@@ -195,7 +195,7 @@
    "restam": 10,
    "ingresso": "https://www.banzaicards.com.br/?view=ecom/item&refid=zg32P_R_l0l2DmveNPWQ31rp",
    "evento": "https://tcg.ravensburgerplay.com/events/1237532",
-   "visto_em": "2026-12-29T19:30:00-03:00"
+   "visto_em": "2026-12-29T21:10:41-03:00"
   },
   {
    "id": 1270267,
@@ -209,7 +209,7 @@
    "restam": 34,
    "ingresso": "https://www.polarjogos.com.br/?view=ecom/item&refid=vMAbaTF7vlRkz7aWgZ-SRQmE",
    "evento": "https://tcg.ravensburgerplay.com/events/1270267",
-   "visto_em": "2026-12-29T19:30:00-03:00"
+   "visto_em": "2026-12-29T21:10:41-03:00"
   },
   {
    "id": 1304915,
@@ -237,7 +237,7 @@
    "restam": 30,
    "ingresso": "https://www.dungeonsedices.com.br/?view=ecom/item&refid=l3a5_k1j1-9SK5xJr_BXSQrE",
    "evento": "https://tcg.ravensburgerplay.com/events/1266139",
-   "visto_em": "2026-12-29T19:30:00-03:00"
+   "visto_em": "2026-12-29T21:10:41-03:00"
   },
   {
    "id": 1298650,
