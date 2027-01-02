@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2027-01-02T00:23:15-03:00",
+ "atualizado_em": "2027-01-02T01:06:18-03:00",
  "eventos": [
   {
    "id": 1207628,
@@ -29,10 +29,10 @@
    "preco": 40,
    "vagas": 40,
    "status": "venda",
-   "restam": 11,
+   "restam": 4,
    "ingresso": "https://www.epicone.com.br/?view=ecom/item&refid=H0q-OZdRTiT9iJHaDymoqs0q",
    "evento": "https://tcg.ravensburgerplay.com/events/1277980",
-   "visto_em": "2026-12-29T21:10:41-03:00",
+   "visto_em": "2027-01-02T01:06:18-03:00",
    "playhub": {
     "inicio": "2027-01-09T11:00:00-03:00",
     "vagas": 40,
@@ -65,7 +65,7 @@
    "restam": null,
    "ingresso": "https://www.sympla.com.br/evento/set-championship-hyperia-city-da-universo-ludo/3687718",
    "evento": null,
-   "visto_em": "2026-12-29T19:30:00-03:00"
+   "visto_em": "2027-01-02T01:06:18-03:00"
   },
   {
    "id": 1284830,
@@ -95,10 +95,10 @@
    "preco": 50,
    "vagas": 40,
    "status": "venda",
-   "restam": 20,
+   "restam": 15,
    "ingresso": "https://www.bandeiracards.com.br/?view=ecom/item&refid=BhiHl0l89GZ5qs1Oee7sS6ry",
    "evento": "https://tcg.ravensburgerplay.com/events/1313938",
-   "visto_em": "2026-12-29T21:10:41-03:00",
+   "visto_em": "2027-01-02T01:06:18-03:00",
    "playhub": {
     "inicio": "2027-01-10T10:00:00-03:00",
     "vagas": 40,
@@ -133,10 +133,10 @@
    "preco": 40,
    "vagas": 40,
    "status": "venda",
-   "restam": 33,
+   "restam": 34,
    "ingresso": "https://www.xplace.com.br/?view=ecom/item&refid=7V3C3lcsVd5QT7urZKio8Mum",
    "evento": "https://tcg.ravensburgerplay.com/events/1345843",
-   "visto_em": "2026-12-29T21:10:41-03:00",
+   "visto_em": "2027-01-02T01:06:18-03:00",
    "playhub": {
     "inicio": "2027-01-16T11:30:00-03:00",
     "vagas": 40,
@@ -223,15 +223,15 @@
    "id": 1287233,
    "loja": "Taverna do Colecionador",
    "local": "Barueri",
-   "inicio": "2027-01-23T09:30:00-03:00",
+   "inicio": "2027-01-23T10:00:00-03:00",
    "horario_provisorio": false,
    "preco": 45,
    "vagas": 24,
-   "status": "sem_ingresso",
-   "restam": null,
-   "ingresso": null,
+   "status": "venda",
+   "restam": 21,
+   "ingresso": "https://www.tavernadocolecionador.com.br/?view=ecom/item&refid=6YjMYeg6xGqbyrnilfeWqnXA",
    "evento": "https://tcg.ravensburgerplay.com/events/1287233",
-   "visto_em": null,
+   "visto_em": "2027-01-02T01:06:18-03:00",
    "playhub": {
     "inicio": "2027-01-23T09:30:00-03:00",
     "vagas": 24,
@@ -247,10 +247,10 @@
    "preco": 40,
    "vagas": 32,
    "status": "venda",
-   "restam": 10,
+   "restam": 6,
    "ingresso": "https://www.banzaicards.com.br/?view=ecom/item&refid=zg32P_R_l0l2DmveNPWQ31rp",
    "evento": "https://tcg.ravensburgerplay.com/events/1237532",
-   "visto_em": "2026-12-29T21:10:41-03:00",
+   "visto_em": "2027-01-02T01:06:18-03:00",
    "playhub": {
     "inicio": "2027-01-23T10:30:00-03:00",
     "vagas": 32,
@@ -269,7 +269,7 @@
    "restam": 34,
    "ingresso": "https://www.polarjogos.com.br/?view=ecom/item&refid=vMAbaTF7vlRkz7aWgZ-SRQmE",
    "evento": "https://tcg.ravensburgerplay.com/events/1270267",
-   "visto_em": "2026-12-29T21:10:41-03:00",
+   "visto_em": "2027-01-02T01:06:18-03:00",
    "playhub": {
     "inicio": "2027-01-23T11:00:00-03:00",
     "vagas": 40,
@@ -304,10 +304,10 @@
    "preco": 40,
    "vagas": 30,
    "status": "venda",
-   "restam": 30,
+   "restam": 19,
    "ingresso": "https://www.dungeonsedices.com.br/?view=ecom/item&refid=l3a5_k1j1-9SK5xJr_BXSQrE",
    "evento": "https://tcg.ravensburgerplay.com/events/1266139",
-   "visto_em": "2026-12-29T21:10:41-03:00",
+   "visto_em": "2027-01-02T01:06:18-03:00",
    "playhub": {
     "inicio": "2027-01-24T22:00:00-03:00",
     "vagas": 30,
